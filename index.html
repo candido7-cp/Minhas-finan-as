@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Controle de Gastos</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+margin:0;
+padding:20px;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+color:#333;
+padding:25px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+}
+
+h1{
+text-align:center;
+color:#2c5364;
+}
+
+.resumo{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:25px;
+}
+
+.resumo input{
+padding:10px;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-bottom:25px;
+}
+
+th{
+background:#2c5364;
+color:white;
+padding:10px;
+}
+
+td{
+border:1px solid #ddd;
+padding:8px;
+}
+
+input{
+width:100%;
+border:none;
+outline:none;
+}
+
+button{
+background:#2c5364;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+button:hover{
+background:#1b3947;
+}
+
+textarea{
+width:100%;
+height:120px;
+border-radius:10px;
+padding:10px;
+border:1px solid #ccc;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>💰 Controle de Gastos</h1>
+
+<h3>Resumo do Mês</h3>
+
+<div class="resumo">
+<input placeholder="Mês / Ano">
+<input placeholder="Renda Total">
+<input placeholder="Total de Gastos">
+<input placeholder="Saldo Final">
+</div>
+
+<h3>Registro de Gastos</h3>
+
+<table id="tabela">
+<tr>
+<th>Data</th>
+<th>Descrição</th>
+<th>Categoria</th>
+<th>Pagamento</th>
+<th>Valor</th>
+</tr>
+
+<tr>
+<td><input type="date"></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+</tr>
+
+</table>
+
+<button onclick="addLinha()">Adicionar Gasto</button>
+
+<h3>Anotações</h3>
+
+<textarea placeholder="Escreva suas anotações aqui..."></textarea>
+
+</div>
+
+<script>
+
+function addLinha(){
+
+var tabela = document.getElementById("tabela");
+
+var linha = tabela.insertRow(-1);
+
+linha.innerHTML = `
+<td><input type="date"></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+<td><input></td>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
